@@ -5,19 +5,19 @@ Complete guide for building and deploying agents using the Nasiko platform and t
 ## Table of Contents
 
 1. [Getting Started](#getting-started)
-   - [Prerequisites](#prerequisites)
-   - [Understanding the A2A Protocol](#understanding-the-a2a-protocol)
+  - [Prerequisites](#prerequisites)
+  - [Understanding the A2A Protocol](#understanding-the-a2a-protocol)
 2. [Building Your Agent](#building-your-agent)
-   - [Step 1: Copy the A2A Template](#step-1-copy-the-a2a-template)
-   - [Step 2: Customize Your Agent](#step-2-customize-your-agent)
-   - [Step 3: Implement Your Toolset](#step-3-implement-your-toolset)
-   - [Step 4: Update Dependencies (If Needed)](#step-4-update-dependencies-if-needed)
+  - [Step 1: Copy the A2A Template](#step-1-copy-the-a2a-template)
+  - [Step 2: Customize Your Agent](#step-2-customize-your-agent)
+  - [Step 3: Implement Your Toolset](#step-3-implement-your-toolset)
+  - [Step 4: Update Dependencies (If Needed)](#step-4-update-dependencies-if-needed)
 3. [Testing Your Agent](#testing-your-agent)
-   - [Local Testing](#local-testing)
-   - [Testing Different Scenarios](#testing-different-scenarios)
+  - [Local Testing](#local-testing)
+  - [Testing Different Scenarios](#testing-different-scenarios)
 4. [Deployment Methods](#deployment-methods)
-   - [Connect GitHub](#connect-github)
-   - [Upload ZIP File](#upload-zip-file)
+  - [Connect GitHub](#connect-github)
+  - [Upload ZIP File](#upload-zip-file)
 5. [Agent Card Format](#agent-card-format)
 6. [Common Issues & Troubleshooting](#common-issues--troubleshooting)
 7. [Best Practices](#best-practices)
@@ -41,7 +41,7 @@ Complete guide for building and deploying agents using the Nasiko platform and t
 The Agent-to-Agent (A2A) protocol is a JSON-RPC 2.0 based system that allows agents to communicate with each other and with the Nasiko platform. Your agent will:
 
 1. Receive messages via HTTP POST requests
-2. Process them using your custom logic 
+2. Process them using your custom logic
 3. Return structured responses in A2A format
 
 ---
@@ -63,11 +63,13 @@ cd my-awesome-agent
 Follow the [customization checklist](CUSTOMIZE.md) to replace all placeholders:
 
 #### Basic Information
+
 - Replace `{{AGENT_NAME}}` with your agent name (e.g., "my-awesome-agent")
 - Replace `{{AGENT_DESCRIPTION}}` with your agent description
 - Replace `{{AGENT_CONTAINER_NAME}}` with your container name
 
-#### Skills & Capabilities  
+#### Skills & Capabilities
+
 - Replace `{{AGENT_SKILL_ID}}` with unique skill ID (e.g., "data_analysis")
 - Replace `{{AGENT_SKILL_NAME}}` with human-readable name (e.g., "Data Analysis")
 - Replace `{{AGENT_SKILL_DESCRIPTION}}` with what your agent does
@@ -75,14 +77,17 @@ Follow the [customization checklist](CUSTOMIZE.md) to replace all placeholders:
 - Replace `{{AGENT_EXAMPLES}}` with usage examples array
 
 #### Toolset Configuration
+
 - Replace `{{TOOLSET_CLASS}}` with your toolset class name (e.g., "DataAnalysisToolset")
 - Replace `{{TOOLSET_MODULE}}` with module name (e.g., "data_toolset")
 - Rename `src/agent_toolset.py` to your module name
 
 #### System Prompt
+
 - Replace `{{SYSTEM_PROMPT}}` with your agent's system prompt
 
 **Quick Replace Example:**
+
 ```bash
 # Use find/replace in your editor or sed commands
 find . -name "*.py" -o -name "*.toml" -o -name "*.yml" \
@@ -178,6 +183,7 @@ class DataAnalysisToolset:
 ```
 
 **Tool Guidelines:**
+
 - Use clear, descriptive function names and docstrings
 - The OpenAI model uses docstrings to understand when to call your tools
 - Handle errors gracefully with try/catch blocks  
@@ -189,7 +195,8 @@ class DataAnalysisToolset:
 
 If your agent requires additional dependencies, update:
 
-**`pyproject.toml`:**
+`**pyproject.toml`:**
+
 ```toml
 dependencies = [
     "a2a-sdk>=0.3.0",
@@ -203,7 +210,8 @@ dependencies = [
 ]
 ```
 
-**`Dockerfile`:**
+`**Dockerfile`:**
+
 ```dockerfile
 RUN pip install --no-cache-dir \
     "a2a-sdk[http-server]>=0.3.0" \
@@ -224,18 +232,16 @@ RUN pip install --no-cache-dir \
 Always test your agent using Docker to ensure consistency with the deployment environment:
 
 1. **Build the Docker container:**
-   ```bash
+  ```bash
    docker build -t my-awesome-agent .
-   ```
-
+  ```
 2. **Run the agent:**
-   ```bash
+  ```bash
    export OPENAI_API_KEY=your_openai_api_key_here
    docker run -p 5000:5000 -e OPENAI_API_KEY=$OPENAI_API_KEY my-awesome-agent
-   ```
-
+  ```
 3. **Test with curl:**
-   ```bash
+  ```bash
    curl -X POST http://localhost:5000/ \
    -H "Content-Type: application/json" \
    -d '{
@@ -256,10 +262,9 @@ Always test your agent using Docker to ensure consistency with the deployment en
         }
       }
     }'
-    ```
-
-4. **Expected response:**
-   ```json
+  ```
+4. **tell me the Expected response:**
+  ```json
    {
       "id": "fdaa5774acb044f38637f1d174f91ae1",
       "jsonrpc": "2.0",
@@ -299,7 +304,7 @@ Always test your agent using Docker to ensure consistency with the deployment en
         }
       }
     }
-   ```
+  ```
 
 ### Testing with Docker Compose
 
@@ -323,20 +328,19 @@ This is the recommended method for hackathon submissions.
 
 1. Create a new repository on GitHub
 2. Clone it locally:
-   ```bash
+  ```bash
    git clone https://github.com/your-username/my-awesome-agent.git
    cd my-awesome-agent
-   ```
+  ```
 
 #### Step 2: Prepare Your Code
 
 1. Copy your customized agent files:
-   ```bash
+  ```bash
    cp -r /path/to/your/customized/agent/* .
-   ```
-
+  ```
 2. Create/update `.gitignore`:
-   ```gitignore
+  ```gitignore
    __pycache__/
    *.pyc
    *.pyo
@@ -347,7 +351,7 @@ This is the recommended method for hackathon submissions.
    .env
    .vscode/
    .DS_Store
-   ```
+  ```
 
 #### Step 3: Commit and Push
 
@@ -360,17 +364,15 @@ git push origin main
 #### Step 4: Deploy via Nasiko Dashboard
 
 1. **Access the Dashboard**
-   - Log into the Nasiko dashboard
-   - Navigate to the "Add Agent" section
-
+  - Log into the Nasiko dashboard
+  - Navigate to the "Add Agent" section
 2. **Connect GitHub Repository**
-   - Click on "Connect GitHub" option
-   - Complete OAuth authentication
-   - Select your agent repository
-
+  - Click on "Connect GitHub" option
+  - Complete OAuth authentication
+  - Select your agent repository
 3. **Deployment Complete**
-   - Monitor deployment status in dashboard
-   - Once deployed, agent will be available in registry
+  - Monitor deployment status in dashboard
+  - Once deployed, agent will be available in registry
 
 #### Step 5: Making Updates
 
@@ -390,6 +392,7 @@ For quick prototyping without GitHub:
 #### Step 1: Prepare Your Agent
 
 Ensure your agent structure is correct:
+
 ```
 my-awesome-agent/
 ├── src/
@@ -406,11 +409,13 @@ my-awesome-agent/
 ```
 
 **Required files for deployment:**
+
 - `Dockerfile`
 - `docker-compose.yml`
 - `src/__main__.py` OR `main.py`
 
 **Optional files:**
+
 - `AgentCard.json` (auto-generated if missing)
 
 #### Step 2: Create ZIP Package
@@ -476,16 +481,21 @@ The A2A template automatically generates proper agent cards (`AgentCard.json`) i
 ### Build Issues
 
 **Problem**: Docker build fails with dependency errors
+
 ```
 ERROR: Could not find a version that satisfies the requirement a2a-sdk>=0.3.0
 ```
+
 **Solution**: Ensure dependencies are correctly specified in both `pyproject.toml` and `Dockerfile`
 
 **Problem**: Import errors during runtime
+
 ```
 ModuleNotFoundError: No module named 'your_toolset'
 ```
+
 **Solution**: 
+
 - Check that you renamed the toolset file correctly
 - Verify imports in `openai_agent.py` match your module name
 - Ensure the `get_tools()` method returns correct tool mapping
@@ -493,19 +503,25 @@ ModuleNotFoundError: No module named 'your_toolset'
 ### Runtime Issues
 
 **Problem**: Agent doesn't call tools
+
 ```
 Agent responds with text but never uses defined tools
 ```
+
 **Solution**:
+
 - Improve tool descriptions in docstrings - be very specific about when to use each tool
 - Test that tools are correctly registered in `get_tools()`
 - Verify the OpenAI model can understand your tool descriptions
 
 **Problem**: Environment variable errors
+
 ```
 ValueError: OPENAI_API_KEY environment variable not set
 ```
+
 **Solution**: 
+
 - Set `OPENAI_API_KEY` in your environment
 - For Docker: `docker run -e OPENAI_API_KEY=$OPENAI_API_KEY ...`
 - For deployment: ensure environment variables are configured in dashboard
@@ -513,19 +529,25 @@ ValueError: OPENAI_API_KEY environment variable not set
 ### Deployment Issues
 
 **Problem**: Validation fails
+
 ```
 Validation failed: docker-compose.yml not found
 ```
+
 **Solution**: Ensure all required files are present:
+
 - `Dockerfile` in root directory
 - `docker-compose.yml` in root directory  
 - `src/` directory with Python files
 
 **Problem**: Agent crashes after deployment
+
 ```
 Agent status: Crashed, Exit code: 1
 ```
+
 **Solution**:
+
 - Check deployment logs for specific error
 - Test Docker container locally first
 - Verify all environment variables are set
@@ -591,12 +613,14 @@ Use the weather agent as a reference for your own development!
 ## Support and Resources
 
 ### Getting Help
+
 - Check the troubleshooting section above
 - Review error logs in the deployment dashboard
 - Test locally first to isolate issues
 - Refer to the working weather agent example
 
 ### Tips for Success
+
 1. Start with the template - don't build from scratch
 2. Follow the customization checklist step by step
 3. Test each tool individually before integration

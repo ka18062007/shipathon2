@@ -17,7 +17,7 @@ services:
     build: ./doccreation-agent
     container_name: doccreation-agent-ps2
     ports:
-      - "7861:5000"
+      - "7861:7860"
     environment:
       - AZURE_OPENAI_APIKEY=${AZURE_OPENAI_APIKEY:-}
       - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT:-}
