@@ -1,0 +1,22 @@
+{
+  "name": "syllabus-agent",
+  "description": "Parses course code and syllabus topics from user prompt",
+  "version": "1.0.0",
+  "url": "http://syllabus-agent:5000/",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "parse_prompt",
+      "name": "Parse Syllabus Prompt",
+      "description": "Extract course code and topics from a user's natural language prompt",
+      "tags": ["syllabus", "course", "parse", "topics"],
+      "examples": [
+        "MTL101: Integration, Differential Equations, Linear Algebra",
+        "Course ELL101 syllabus: Signals, Fourier Transform, Filters"
+      ]
+    }
+  ],
+  "securitySchemes": { "public": { "type": "public" } }
+}

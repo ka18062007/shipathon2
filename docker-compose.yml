@@ -1,0 +1,32 @@
+services:
+  syllabus-agent:
+    build: ./syllabus-agent
+    container_name: syllabus-agent-ps2
+    ports:
+      - "5002:5000"
+    environment:
+      - AZURE_OPENAI_APIKEY=${AZURE_OPENAI_APIKEY:-}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT:-}
+      - AZURE_OPENAI_MODEL=${AZURE_OPENAI_MODEL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-}
+    restart: unless-stopped
+
+  doccreation-agent:
+    build: ./doccreation-agent
+    container_name: doccreation-agent-ps2
+    ports:
+      - "7861:5000"
+    environment:
+      - AZURE_OPENAI_APIKEY=${AZURE_OPENAI_APIKEY:-}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT:-}
+      - AZURE_OPENAI_MODEL=${AZURE_OPENAI_MODEL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-}
+      - STABILITY_API_KEY=${STABILITY_API_KEY:-}
+      - BFL_API_KEY=${BFL_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - HF_API_KEY=${HF_API_KEY:-}
+    restart: unless-stopped
